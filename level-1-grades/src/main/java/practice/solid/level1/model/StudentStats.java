@@ -13,7 +13,7 @@ public class StudentStats {
         this.grade = calculateGrade(averageScore);
     }
 
-    private String calculateGrade(double avg) {
+    private static String calculateGrade(double avg) {
         if (avg >= 90) return "отлично";
         if (avg >= 75) return "хорошо";
         if (avg >= 60) return "удовлетворительно";
