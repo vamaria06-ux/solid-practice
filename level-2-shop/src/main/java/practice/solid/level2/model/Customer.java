@@ -1,4 +1,6 @@
-package practice.solid.level2;
+package practice.solid.level2.model;
+
+import practice.solid.level2.discount.DiscountPolicy;
 
 public class Customer {
 
