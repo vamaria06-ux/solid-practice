@@ -6,11 +6,6 @@ package practice.solid.level2;
 public class DigitalProduct extends Product {
 
     public DigitalProduct(String name, int price) {
-        super(name, price, 0);
-    }
-
-    @Override
-    public double getWeight() {
-        throw new UnsupportedOperationException("У цифрового товара нет веса");
+        super(name, price);
     }
 }

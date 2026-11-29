@@ -6,22 +6,13 @@ import java.util.Map;
 /**
  * Склад: цены и остатки товаров.
  */
-public class Inventory {
-
-    private static Inventory instance;
+public class Inventory implements InventoryStore{
 
     private final Map<String, Integer> prices = new HashMap<>();
     private final Map<String, Integer> stock = new HashMap<>();
 
-    private Inventory() {
+    public Inventory() {
         reset();
-    }
-
-    public static Inventory getInstance() {
-        if (instance == null) {
-            instance = new Inventory();
-        }
-        return instance;
     }
 
     /** Восстанавливает начальные остатки. Нужно для тестов. */
@@ -39,14 +30,17 @@ public class Inventory {
         stock.put(sku, quantity);
     }
 
+    @Override
     public Integer getPrice(String sku) {
         return prices.get(sku);
     }
 
+    @Override
     public int getStock(String sku) {
         return stock.getOrDefault(sku, 0);
     }
 
+    @Override
     public void setStock(String sku, int quantity) {
         stock.put(sku, quantity);
     }

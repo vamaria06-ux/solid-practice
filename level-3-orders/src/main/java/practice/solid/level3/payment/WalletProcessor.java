@@ -6,7 +6,7 @@ import java.util.Map;
 /**
  * Оплата электронным кошельком.
  */
-public class WalletProcessor extends PaymentProcessor {
+public class WalletProcessor implements RefundablePayment {
 
     public static final Map<String, Integer> BALANCES = new HashMap<>();
 
@@ -22,6 +22,16 @@ public class WalletProcessor extends PaymentProcessor {
     }
 
     @Override
+    public String getCode() {
+        return "WALLET";
+    }
+
+    @Override
+    public boolean supportsExpressDelivery() {
+        return true;
+    }
+
+    @Override
     public boolean charge(String wallet, int amount) {
         Integer balance = BALANCES.get(wallet);
         if (balance == null || balance < amount) {
@@ -34,5 +44,10 @@ public class WalletProcessor extends PaymentProcessor {
     @Override
     public void refund(String wallet, int amount) {
         BALANCES.merge(wallet, amount, Integer::sum);
+    }
+
+    @Override
+    public String getRefundMessage() {
+        return "Средства вернутся в течение 3 дней.";
     }
 }

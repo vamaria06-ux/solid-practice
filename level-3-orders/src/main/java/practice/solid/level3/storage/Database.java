@@ -10,25 +10,11 @@ import java.util.Map;
  */
 public class Database implements DataStore {
 
-    private static Database instance;
-
     private final Map<String, Order> orders = new LinkedHashMap<>();
-    private final Map<String, String> customers = new LinkedHashMap<>();
-
-    private Database() {
-    }
-
-    public static Database getInstance() {
-        if (instance == null) {
-            instance = new Database();
-        }
-        return instance;
-    }
 
     /** Очищает базу. Нужно для тестов. */
     public void clear() {
         orders.clear();
-        customers.clear();
     }
 
     @Override
@@ -54,18 +40,4 @@ public class Database implements DataStore {
         orders.remove(id);
     }
 
-    @Override
-    public void saveCustomer(String email, String name) {
-        customers.put(email, name);
-    }
-
-    @Override
-    public String exportToExcel() {
-        throw new UnsupportedOperationException("Экспорт в Excel пока не реализован");
-    }
-
-    @Override
-    public void backup(String path) {
-        throw new UnsupportedOperationException("Резервное копирование пока не реализовано");
-    }
 }

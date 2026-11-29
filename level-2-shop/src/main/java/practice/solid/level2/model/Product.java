@@ -4,12 +4,10 @@ public class Product {
 
     private final String name;
     private final int price;
-    private final double weight;
 
-    public Product(String name, int price, double weight) {
+    public Product(String name, int price) {
         this.name = name;
         this.price = price;
-        this.weight = weight;
     }
 
     public String getName() {
@@ -19,10 +17,5 @@ public class Product {
     /** Цена в рублях. */
     public int getPrice() {
         return price;
-    }
-
-    /** Вес в килограммах. */
-    public double getWeight() {
-        return weight;
     }
 }
